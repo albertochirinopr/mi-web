@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoursePro — Conocimiento sin límites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:       #0D0C0A;
+  --ink-light: #3A3834;
+  --ink-muted: #7A776F;
+  --cream:     #F7F4ED;
+  --paper:     #FDFCF8;
+  --rule:      rgba(13,12,10,0.12);
+  --rule-dark: rgba(13,12,10,0.25);
+  --gold:      #B8860B;
+  --gold-pale: #F5EDD4;
+  --serif:     'Playfair Display', Georgia, serif;
+  --body:      'EB Garamond', Georgia, serif;
+  --mono:      'DM Mono', monospace;
+  --col: 72px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--body);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.65;
+  cursor: default;
+}
+
+/* GRAIN OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.6;
+}
+
+/* ─── HEADER ─── */
+header {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0 3rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  text-transform: none;
+}
+
+.logo em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  font-family: var(--body);
+  font-size: 14px;
+  color: rgba(247,244,237,0.55);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11px;
+  transition: color 0.2s;
+}
+
+.nav-link:hover { color: var(--cream); }
+
+.cart-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--cream);
+  padding: 6px 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-btn:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.cart-count {
+  background: var(--gold);
+  color: var(--ink);
+  border-radius: 2px;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ─── MASTHEAD ─── */
+.masthead {
+  border-bottom: 3px double var(--ink);
+  padding: 5rem 3rem 4rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.masthead-rule {
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.masthead-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 1.25rem;
+}
+
+.masthead h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  max-width: 680px;
+}
+
+.masthead h1 em {
+  font-style: italic;
+  color: var(--ink-light);
+}
+
+.masthead-sub {
+  font-family: var(--body);
+  font-size: 1.2rem;
+  color: var(--ink-muted);
+  max-width: 480px;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.masthead-stats {
+  position: absolute;
+  right: 3rem;
+  bottom: 3rem;
+  text-align: right;
+}
+
+.stat-big {
+  font-family: var(--serif);
+  font-size: 6rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+
+.stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.masthead-ornament {
+  position: absolute;
+  right: 3rem;
+  top: 3rem;
+  font-family: var(--serif);
+  font-size: 10rem;
+  color: rgba(13,12,10,0.04);
+  line-height: 1;
+  font-style: italic;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ─── FILTERS BAR ─── */
+.filters-bar {
+  background: var(--ink);
+  padding: 0 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: sticky;
+  top: 60px;
+  z-index: 150;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  overflow-x: auto;
+}
+
+.filter-tab {
+  background: transparent;
+  border: none;
+  color: rgba(247,244,237,0.4);
+  padding: 0 1.5rem;
+  height: 48px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.filter-tab:hover { color: rgba(247,244,237,0.75); }
+
+.filter-tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.search-wrapper {
+  margin-left: auto;
+  padding: 0 0 0 1.5rem;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  color: var(--cream);
+  font-family: var(--body);
+  font-style: italic;
+  font-size: 14px;
+  outline: none;
+  width: 200px;
+  padding: 0.5rem 0;
+}
+
+.search-input::placeholder { color: rgba(247,244,237,0.25); }
+
+/* ─── MAIN ─── */
+.main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 3rem 3rem 6rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule-dark);
+  padding-bottom: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  text-transform: none;
+}
+
+.section-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.hint {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+/* ─── GRID ─── */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+/* ─── PRODUCT CARD ─── */
+.product-card {
+  background: var(--paper);
+  padding: 2rem 1.75rem 1.75rem;
+  position: relative;
+  transition: background 0.25s;
+  cursor: default;
+}
+
+.product-card:hover {
+  background: var(--gold-pale);
+  z-index: 1;
+}
+
+.edit-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+  text-transform: uppercase;
+}
+
+.product-card:hover .edit-btn { opacity: 1; }
+
+.card-number {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 1.25rem;
+  opacity: 0.6;
+}
+
+.card-img-wrap {
+  width: 100%;
+  aspect-ratio: 3/2;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--rule);
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(20%);
+  transition: filter 0.3s;
+}
+
+.product-card:hover .card-img { filter: grayscale(0%); }
+
+.card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-placeholder::before {
+  content: attr(data-roman);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 5rem;
+  color: rgba(13,12,10,0.06);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  white-space: nowrap;
+}
+
+.card-emoji-center {
+  font-size: 2.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.card-cat {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+
+.card-name {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.card-desc {
+  font-family: var(--body);
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-style: italic;
+  min-height: 4rem;
+}
+
+.card-footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price-area {}
+
+.price {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.price-old {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  margin-left: 6px;
+}
+
+.discount {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  background: var(--ink);
+  color: var(--gold);
+  padding: 2px 6px;
+  margin-left: 6px;
+}
+
+.card-actions { display: flex; gap: 6px; align-items: center; }
+
+.buy-btn {
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 8px 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.buy-btn:hover { background: var(--gold); color: var(--ink); }
+
+.link-btn {
+  background: transparent;
+  border: 1px solid var(--rule-dark);
+  color: var(--ink-muted);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.link-btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+/* ─── NO RESULTS ─── */
+.no-results {
+  grid-column: 1/-1;
+  background: var(--paper);
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.no-results h3 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+/* ─── MODAL EDITAR ─── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(13,12,10,0.75);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--paper);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-top: 3px solid var(--gold);
+  padding: 2.5rem;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule-dark);
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.modal-title {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.modal-subtitle {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.modal-close {
+  background: none;
+  border: 1px solid var(--rule-dark);
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.modal-close:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+.form-group { margin-bottom: 1.25rem; }
+
+.form-group label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  background: var(--cream);
+  border: 1px solid var(--rule-dark);
+  border-top: 2px solid var(--rule-dark);
+  padding: 10px 12px;
+  font-family: var(--body);
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--gold);
+  border-top-color: var(--gold);
+}
+
+.form-group textarea { resize: vertical; min-height: 90px; font-style: italic; }
+
+.img-preview {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  margin-top: 8px;
+  border: 1px solid var(--rule);
+  display: none;
+  filter: grayscale(20%);
+}
+
+.img-preview.show { display: block; }
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.btn-save {
+  flex: 1;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 13px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-save:hover { background: var(--gold); color: var(--ink); }
+
+.btn-cancel {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--rule-dark);
+  padding: 13px 22px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-cancel:hover { border-color: var(--ink); color: var(--ink); }
+
+/* ─── CART MODAL ─── */
+.cart-modal {
+  background: var(--paper);
+  width: 100%;
+  max-width: 460px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-top: 3px solid var(--gold);
+  padding: 2.5rem;
+}
+
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cart-emoji { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+
+.cart-item-name {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cart-item-cat {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 3px;
+}
+
+.cart-item-price {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.cart-remove {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.cart-remove:hover { color: var(--ink); }
+
+.cart-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.25rem 0 0;
+  border-top: 2px solid var(--ink);
+  margin-top: 0.5rem;
+}
+
+.cart-total-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.cart-total-amount {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.btn-checkout {
+  width: 100%;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 1.25rem;
+  transition: background 0.2s;
+}
+
+.btn-checkout:hover { background: var(--gold); color: var(--ink); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  color: rgba(247,244,237,0.35);
+  border-top: 3px double rgba(247,244,237,0.1);
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 4rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 0.01em;
+}
+
+.footer-logo em { font-style: italic; color: var(--gold); }
+
+.footer-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(247,244,237,0.1);
+}
+
+.footer-copy {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-align: right;
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  background: var(--ink);
+  color: var(--cream);
+  border-left: 3px solid var(--gold);
+  padding: 14px 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  z-index: 3000;
+  transform: translateX(120%);
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: 320px;
+}
+
+.toast.show { transform: translateX(0); opacity: 1; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--ink-muted); }
+
+/* ─── SOCIAL WIDGET ─── */
+.social-dock {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.social-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+  padding-left: 2px;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--ink);
+  border-top: 2px solid var(--gold);
+  padding: 10px 0;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  text-decoration: none;
+  color: rgba(247,244,237,0.5);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  border-left: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.social-link:hover {
+  color: var(--gold);
+  border-left-color: var(--gold);
+  background: rgba(255,255,255,0.04);
+}
+
+.social-link .s-icon {
+  width: 14px;
+  height: 14px;
+  opacity: 0.6;
+  flex-shrink: 0;
+  fill: currentColor;
+  transition: opacity 0.2s;
+}
+
+.social-link:hover .s-icon { opacity: 1; }
+
+.social-edit-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 16px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(247,244,237,0.25);
+  transition: color 0.2s;
+  margin-top: 2px;
+}
+
+.social-edit-btn:hover { color: var(--gold); }
+
+/* SOCIAL MODAL */
+.social-modal {
+  background: var(--paper);
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-top: 3px solid var(--gold);
+  padding: 2.5rem;
+}
+
+.social-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.social-row:last-of-type { border-bottom: none; }
+
+.social-row-icon {
+  font-size: 16px;
+  text-align: center;
+}
+
+.social-row input {
+  background: var(--cream);
+  border: 1px solid var(--rule-dark);
+  padding: 7px 10px;
+  font-family: var(--body);
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+.social-row input:focus { border-color: var(--gold); }
+
+.social-row input::placeholder { color: var(--ink-muted); font-style: italic; }
+
+.toggle-btn {
+  background: none;
+  border: 1px solid var(--rule-dark);
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.toggle-btn.active { background: var(--ink); color: var(--gold); border-color: var(--ink); }
+
+.social-add-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.social-add-row input {
+  flex: 1;
+  background: var(--cream);
+  border: 1px solid var(--rule-dark);
+  padding: 8px 12px;
+  font-family: var(--body);
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+}
+
+.btn-add-social {
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 8px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.btn-add-social:hover { background: var(--gold); color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Course<em>Pro</em></div>
+  <nav class="header-nav">
+    <a class="nav-link" href="#">Catálogo</a>
+    <a class="nav-link" href="#">Instructores</a>
+    <a class="nav-link" href="#">Nosotros</a>
+  </nav>
+  <button class="cart-btn" onclick="openCart()">
+    Carrito <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-ornament">cp</div>
+  <div class="masthead-rule"></div>
+  <div class="masthead-kicker">Est. 2024 — Formación de excelencia</div>
+  <h1>Conocimiento<br><em>sin límites.</em></h1>
+  <p class="masthead-sub">Cursos diseñados para mentes exigentes que buscan dominar su campo con rigor y profundidad.</p>
+  <div class="masthead-stats">
+    <div class="stat-big">60</div>
+    <div class="stat-label">Cursos disponibles</div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-bar">
+  <button class="filter-tab active" onclick="filterCat(this,'all')">Todos</button>
+  <button class="filter-tab" onclick="filterCat(this,'Diseño')">Diseño</button>
+  <button class="filter-tab" onclick="filterCat(this,'Desarrollo')">Desarrollo</button>
+  <button class="filter-tab" onclick="filterCat(this,'Marketing')">Marketing</button>
+  <button class="filter-tab" onclick="filterCat(this,'Negocios')">Negocios</button>
+  <button class="filter-tab" onclick="filterCat(this,'IA')">IA & Data</button>
+  <button class="filter-tab" onclick="filterCat(this,'Fotografía')">Fotografía</button>
+  <div class="search-wrapper">
+    <input class="search-input" type="text" placeholder="Buscar un curso…" oninput="searchProducts(this.value)" />
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="section-header">
+    <span class="section-title">Catálogo completo</span>
+    <span class="hint">pasa el cursor sobre una tarjeta para editar</span>
+    <span class="section-count" id="countBadge">60 entradas</span>
+  </div>
+  <div class="products-grid" id="grid"></div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Course<em>Pro</em></div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">
+      © 2025 CoursePro<br>
+      Todos los derechos reservados
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL EDITAR -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Editar entrada</div>
+        <div class="modal-subtitle">Modificar producto del catálogo</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label>Título del curso</label>
+      <input type="text" id="editName" placeholder="Título" />
+    </div>
+    <div class="form-group">
+      <label>Descripción</label>
+      <textarea id="editDesc" placeholder="Descripción del curso…"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Precio (€)</label>
+        <input type="number" id="editPrice" placeholder="49.99" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label>Precio anterior (€)</label>
+        <input type="number" id="editOldPrice" placeholder="89.00" step="0.01" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Categoría</label>
+      <select id="editCat">
+        <option value="Diseño">Diseño</option>
+        <option value="Desarrollo">Desarrollo</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Negocios">Negocios</option>
+        <option value="IA">IA & Data</option>
+        <option value="Fotografía">Fotografía</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>URL de imagen</label>
+      <input type="text" id="editImg" placeholder="https://…/imagen.jpg" oninput="previewImg(this.value)" />
+      <img id="imgPreview" class="img-preview" alt="Vista previa" />
+    </div>
+    <div class="form-group">
+      <label>URL del curso</label>
+      <input type="text" id="editLink" placeholder="https://coursepro.com/curso" />
+    </div>
+    <div class="form-group">
+      <label>Emoji representativo</label>
+      <input type="text" id="editEmoji" placeholder="📚" maxlength="4" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveProduct()">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CARRITO -->
+<div class="modal-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+  <div class="cart-modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Mi carrito</div>
+        <div class="modal-subtitle">Cursos seleccionados</div>
+      </div>
+      <button class="modal-close" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total a pagar</span>
+      <span class="cart-total-amount" id="cartTotal">€0.00</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Finalizar compra →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ROMANS = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+
+const DEFAULT_PRODUCTS = [
+  {id:1,name:'UI/UX Design Masterclass',desc:'Aprende a diseñar interfaces intuitivas y hermosas con Figma y Adobe XD. Proyectos reales desde el primer día.',cat:'Diseño',price:49.99,oldPrice:89,link:'#',img:'',emoji:'🎨'},
+  {id:2,name:'Figma para Profesionales',desc:'Domina Figma desde cero hasta nivel avanzado con proyectos reales y flujos de diseño colaborativo.',cat:'Diseño',price:39.99,oldPrice:69,link:'#',img:'',emoji:'✏️'},
+  {id:3,name:'Brand Identity Design',desc:'Crea identidades de marca poderosas y memorables. Metodología profesional con casos de estudio reales.',cat:'Diseño',price:59.99,oldPrice:99,link:'#',img:'',emoji:'🔵'},
+  {id:4,name:'Motion Graphics con After Effects',desc:'Anima tus diseños y crea videos impresionantes. De principiante a animador profesional.',cat:'Diseño',price:44.99,oldPrice:79,link:'#',img:'',emoji:'🎬'},
+  {id:5,name:'Ilustración Digital',desc:'Técnicas profesionales de ilustración con Procreate e Illustrator. Desarrolla tu estilo propio.',cat:'Diseño',price:34.99,oldPrice:59,link:'#',img:'',emoji:'🖌️'},
+  {id:6,name:'Diseño Web con CSS Avanzado',desc:'Grid, Flexbox, animaciones y técnicas CSS modernas para webs espectaculares.',cat:'Diseño',price:29.99,oldPrice:49,link:'#',img:'',emoji:'🌐'},
+  {id:7,name:'Tipografía y Composición',desc:'Domina el arte de la tipografía y la composición visual. Fundamentos que cambian cómo diseñas para siempre.',cat:'Diseño',price:24.99,oldPrice:45,link:'#',img:'',emoji:'🔤'},
+  {id:8,name:'Diseño Editorial',desc:'Diseña revistas, libros y materiales editoriales con InDesign. Maquetación profesional.',cat:'Diseño',price:39.99,oldPrice:69,link:'#',img:'',emoji:'📰'},
+  {id:9,name:'3D con Blender',desc:'Modelado, texturizado y renderizado 3D profesional desde cero. Incluye proyectos de animación.',cat:'Diseño',price:54.99,oldPrice:94,link:'#',img:'',emoji:'🧊'},
+  {id:10,name:'Design Systems',desc:'Crea y escala sistemas de diseño eficientes para equipos grandes. Tokens, componentes y documentación.',cat:'Diseño',price:49.99,oldPrice:89,link:'#',img:'',emoji:'🔧'},
+  {id:11,name:'React.js Completo 2025',desc:'Hooks, Context, Redux, Testing y despliegue en producción. El curso más actualizado del mercado.',cat:'Desarrollo',price:54.99,oldPrice:99,link:'#',img:'',emoji:'⚛️'},
+  {id:12,name:'Python para Todos',desc:'Aprende Python desde cero hasta proyectos reales de automatización. Sin conocimientos previos necesarios.',cat:'Desarrollo',price:39.99,oldPrice:69,link:'#',img:'',emoji:'🐍'},
+  {id:13,name:'Node.js & APIs REST',desc:'Construye backends escalables con Node, Express y bases de datos relacionales y no relacionales.',cat:'Desarrollo',price:49.99,oldPrice:89,link:'#',img:'',emoji:'🟢'},
+  {id:14,name:'Full Stack con Next.js',desc:'Desarrollo full stack moderno con Next.js, Prisma y PostgreSQL. App router y server components.',cat:'Desarrollo',price:64.99,oldPrice:119,link:'#',img:'',emoji:'🔺'},
+  {id:15,name:'Flutter & Dart',desc:'Crea apps móviles nativas para iOS y Android con un solo código base. Publicación en tiendas incluida.',cat:'Desarrollo',price:59.99,oldPrice:99,link:'#',img:'',emoji:'📱'},
+  {id:16,name:'DevOps con Docker & Kubernetes',desc:'Containerización, orquestación y CI/CD para equipos modernos de ingeniería.',cat:'Desarrollo',price:69.99,oldPrice:119,link:'#',img:'',emoji:'🐳'},
+  {id:17,name:'TypeScript Avanzado',desc:'Tipos avanzados, generics, decorators y patrones de diseño. Escribe código robusto y mantenible.',cat:'Desarrollo',price:44.99,oldPrice:79,link:'#',img:'',emoji:'🔷'},
+  {id:18,name:'Vue.js 3 Composition API',desc:'Aprende Vue 3 con la nueva Composition API, Pinia y Vite. El framework progresivo por excelencia.',cat:'Desarrollo',price:39.99,oldPrice:69,link:'#',img:'',emoji:'💚'},
+  {id:19,name:'SQL y Bases de Datos',desc:'Diseño de bases de datos, consultas avanzadas, indexación y optimización de rendimiento.',cat:'Desarrollo',price:34.99,oldPrice:59,link:'#',img:'',emoji:'🗄️'},
+  {id:20,name:'Ciberseguridad Básica',desc:'Protege tus aplicaciones: OWASP Top 10, pentesting ético y buenas prácticas de seguridad.',cat:'Desarrollo',price:54.99,oldPrice:94,link:'#',img:'',emoji:'🔒'},
+  {id:21,name:'Git & GitHub Profesional',desc:'Control de versiones, estrategias de ramas, pull requests y flujos de trabajo en equipo.',cat:'Desarrollo',price:19.99,oldPrice:39,link:'#',img:'',emoji:'🐙'},
+  {id:22,name:'AWS para Desarrolladores',desc:'Cloud computing con AWS: Lambda, S3, EC2, RDS y arquitecturas serverless en producción.',cat:'Desarrollo',price:74.99,oldPrice:129,link:'#',img:'',emoji:'☁️'},
+  {id:23,name:'Marketing Digital Completo',desc:'SEO, SEM, redes sociales, email marketing y analítica web. La guía definitiva del marketing online.',cat:'Marketing',price:49.99,oldPrice:89,link:'#',img:'',emoji:'📊'},
+  {id:24,name:'Google Ads Masterclass',desc:'Campañas de búsqueda, display, shopping y YouTube Ads. Gestión profesional con casos reales.',cat:'Marketing',price:44.99,oldPrice:79,link:'#',img:'',emoji:'🎯'},
+  {id:25,name:'SEO Técnico y Contenidos',desc:'Posiciona en Google con estrategias técnicas y de contenido probadas. Auditorías incluidas.',cat:'Marketing',price:39.99,oldPrice:69,link:'#',img:'',emoji:'🔍'},
+  {id:26,name:'Copywriting que Convierte',desc:'Escribe textos persuasivos para web, emails y anuncios. Basado en psicología del consumidor.',cat:'Marketing',price:29.99,oldPrice:54,link:'#',img:'',emoji:'✍️'},
+  {id:27,name:'Email Marketing con Mailchimp',desc:'Secuencias de bienvenida, automatizaciones y newsletters que generan ingresos recurrentes.',cat:'Marketing',price:24.99,oldPrice:44,link:'#',img:'',emoji:'📧'},
+  {id:28,name:'TikTok & Instagram Ads',desc:'Publicidad en redes sociales: creativos ganadores, audiencias y optimización de conversiones.',cat:'Marketing',price:34.99,oldPrice:59,link:'#',img:'',emoji:'📱'},
+  {id:29,name:'Marketing de Contenidos',desc:'Estrategia de contenidos, blog, podcast y YouTube para construir audiencias que compran.',cat:'Marketing',price:34.99,oldPrice:59,link:'#',img:'',emoji:'📝'},
+  {id:30,name:'Analytics con GA4',desc:'Mide, analiza y optimiza con Google Analytics 4. De la instalación al análisis avanzado.',cat:'Marketing',price:29.99,oldPrice:49,link:'#',img:'',emoji:'📈'},
+  {id:31,name:'Funnels de Ventas',desc:'Construye embudos de conversión automatizados que generan ventas las 24 horas del día.',cat:'Marketing',price:54.99,oldPrice:94,link:'#',img:'',emoji:'🔻'},
+  {id:32,name:'LinkedIn para B2B',desc:'Genera leads calificados, construye autoridad y vende en LinkedIn con estrategia probada.',cat:'Marketing',price:39.99,oldPrice:69,link:'#',img:'',emoji:'💼'},
+  {id:33,name:'Emprender desde Cero',desc:'Valida tu idea de negocio, diseña tu modelo y consigue tus primeros clientes en 90 días.',cat:'Negocios',price:44.99,oldPrice:79,link:'#',img:'',emoji:'🚀'},
+  {id:34,name:'Finanzas para Empresarios',desc:'Contabilidad básica, flujo de caja, análisis financiero y toma de decisiones basada en datos.',cat:'Negocios',price:39.99,oldPrice:69,link:'#',img:'',emoji:'💰'},
+  {id:35,name:'Ventas B2B Avanzadas',desc:'Prospección, negociación y cierre de ventas en entornos empresariales complejos.',cat:'Negocios',price:49.99,oldPrice:89,link:'#',img:'',emoji:'🤝'},
+  {id:36,name:'Gestión de Proyectos Ágil',desc:'Scrum, Kanban y metodologías ágiles. Certificación y herramientas para equipos modernos.',cat:'Negocios',price:34.99,oldPrice:59,link:'#',img:'',emoji:'📋'},
+  {id:37,name:'E-commerce con Shopify',desc:'Monta, optimiza y escala tu tienda online con Shopify. De cero a primeras ventas.',cat:'Negocios',price:44.99,oldPrice:79,link:'#',img:'',emoji:'🛒'},
+  {id:38,name:'Liderazgo y Gestión de Equipos',desc:'Lidera con propósito, construye cultura de alto rendimiento y alcanza resultados extraordinarios.',cat:'Negocios',price:39.99,oldPrice:69,link:'#',img:'',emoji:'👥'},
+  {id:39,name:'Negociación Efectiva',desc:'Técnicas de negociación basadas en Harvard. Aplica en negocios, contratos y situaciones cotidianas.',cat:'Negocios',price:34.99,oldPrice:59,link:'#',img:'',emoji:'🎲'},
+  {id:40,name:'Excel para Negocios',desc:'Tablas dinámicas, macros, Power Query y dashboards ejecutivos para la toma de decisiones.',cat:'Negocios',price:24.99,oldPrice:44,link:'#',img:'',emoji:'📊'},
+  {id:41,name:'Marca Personal',desc:'Construye tu autoridad en línea, posiciónate como referente y atrae oportunidades profesionales.',cat:'Negocios',price:29.99,oldPrice:54,link:'#',img:'',emoji:'⭐'},
+  {id:42,name:'Productividad con IA',desc:'Usa ChatGPT, Notion AI y herramientas inteligentes para multiplicar tu productividad personal.',cat:'Negocios',price:34.99,oldPrice:59,link:'#',img:'',emoji:'⚡'},
+  {id:43,name:'Machine Learning con Python',desc:'Regresión, clasificación, clustering y redes neuronales. Base matemática y código real.',cat:'IA',price:69.99,oldPrice:119,link:'#',img:'',emoji:'🤖'},
+  {id:44,name:'ChatGPT para Profesionales',desc:'Domina el arte del prompting, automatizaciones y aplicaciones avanzadas de ChatGPT en tu sector.',cat:'IA',price:29.99,oldPrice:49,link:'#',img:'',emoji:'💬'},
+  {id:45,name:'Data Science con Pandas',desc:'Limpieza, transformación, análisis y visualización de datos con Python, Pandas y Matplotlib.',cat:'IA',price:54.99,oldPrice:94,link:'#',img:'',emoji:'🐼'},
+  {id:46,name:'Deep Learning con TensorFlow',desc:'Redes neuronales convolucionales, LSTM, transformers y despliegue de modelos en producción.',cat:'IA',price:74.99,oldPrice:129,link:'#',img:'',emoji:'🧠'},
+  {id:47,name:'Power BI para Analistas',desc:'Dashboards interactivos, DAX avanzado y análisis de datos empresariales con Power BI.',cat:'IA',price:44.99,oldPrice:79,link:'#',img:'',emoji:'📊'},
+  {id:48,name:'Automatización con n8n',desc:'Construye flujos de trabajo inteligentes sin código. Integra apps, APIs y modelos de IA.',cat:'IA',price:39.99,oldPrice:69,link:'#',img:'',emoji:'⚙️'},
+  {id:49,name:'LLMs y Agentes de IA',desc:'Construye agentes autónomos con LangChain, OpenAI API y modelos de lenguaje locales.',cat:'IA',price:79.99,oldPrice:139,link:'#',img:'',emoji:'🦜'},
+  {id:50,name:'Computer Vision',desc:'Detección de objetos, segmentación semántica y reconocimiento con PyTorch y OpenCV.',cat:'IA',price:64.99,oldPrice:109,link:'#',img:'',emoji:'👁️'},
+  {id:51,name:'Estadística para Data Science',desc:'Probabilidad, distribuciones, inferencia estadística, tests de hipótesis y modelos bayesianos.',cat:'IA',price:44.99,oldPrice:79,link:'#',img:'',emoji:'📐'},
+  {id:52,name:'NLP: Procesamiento del Lenguaje',desc:'Análisis de sentimientos, clasificación de texto, embeddings y modelos de lenguaje con Hugging Face.',cat:'IA',price:64.99,oldPrice:109,link:'#',img:'',emoji:'🗣️'},
+  {id:53,name:'Fotografía desde Cero',desc:'Aprende a controlar tu cámara, la luz y la composición para capturar imágenes que impactan.',cat:'Fotografía',price:29.99,oldPrice:54,link:'#',img:'',emoji:'📷'},
+  {id:54,name:'Fotografía de Retrato',desc:'Domina la iluminación, el posado y la edición para crear retratos que cuentan historias.',cat:'Fotografía',price:39.99,oldPrice:69,link:'#',img:'',emoji:'🤳'},
+  {id:55,name:'Lightroom & Photoshop',desc:'Edición y retoque fotográfico profesional. Flujo de trabajo completo para fotógrafos.',cat:'Fotografía',price:34.99,oldPrice:59,link:'#',img:'',emoji:'🌅'},
+  {id:56,name:'Fotografía de Producto',desc:'Fotografía de e-commerce y producto para marketplaces, tiendas online y redes sociales.',cat:'Fotografía',price:34.99,oldPrice:59,link:'#',img:'',emoji:'📦'},
+  {id:57,name:'Fotografía de Paisaje',desc:'Técnica, composición y edición para capturar paisajes naturales y urbanos memorables.',cat:'Fotografía',price:29.99,oldPrice:49,link:'#',img:'',emoji:'🏔️'},
+  {id:58,name:'Video con Smartphone',desc:'Produce vídeos con calidad cinematográfica usando solo tu smartphone. Guión, grabación y montaje.',cat:'Fotografía',price:24.99,oldPrice:44,link:'#',img:'',emoji:'🎥'},
+  {id:59,name:'Drone Photography',desc:'Pilota con confianza y crea imágenes aéreas profesionales. Certificación y aspectos legales.',cat:'Fotografía',price:49.99,oldPrice:89,link:'#',img:'',emoji:'🚁'},
+  {id:60,name:'Color Grading Profesional',desc:'Dale a tus vídeos y fotos un look cinematográfico con DaVinci Resolve. De básico a avanzado.',cat:'Fotografía',price:39.99,oldPrice:69,link:'#',img:'',emoji:'🎨'},
+];
+
+let products = JSON.parse(localStorage.getItem('cp2_products') || 'null') || DEFAULT_PRODUCTS;
+let activeFilter = 'all';
+let searchQuery = '';
+let editingId = null;
+let cart = [];
+
+function save() { try { localStorage.setItem('cp2_products', JSON.stringify(products)); } catch(e){} }
+
+function getDiscount(p, op) {
+  if (!op || op <= p) return null;
+  return Math.round((1 - p/op)*100);
+}
+
+function renderCard(p, idx) {
+  const roman = ROMANS[idx % ROMANS.length];
+  const disc = getDiscount(p.price, p.oldPrice);
+  const imgHtml = p.img
+    ? `<img class="card-img" src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    : '';
+  const phStyle = p.img ? 'display:none' : '';
+  const linkHtml = (p.link && p.link !== '#')
+    ? `<a class="link-btn" href="${p.link}" target="_blank" title="Ver curso">↗</a>`
+    : '';
+  return `
+    <div class="product-card" id="card-${p.id}">
+      <button class="edit-btn" onclick="openModal(${p.id})">Editar</button>
+      <div class="card-number">${String(p.id).padStart(2,'0')} / ${roman}</div>
+      <div class="card-img-wrap">
+        ${imgHtml}
+        <div class="card-placeholder" data-roman="${roman}" style="${phStyle}">
+          <span class="card-emoji-center">${p.emoji || '📚'}</span>
+        </div>
+      </div>
+      <div class="card-cat">${p.cat}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-desc">${p.desc}</div>
+      <div class="card-footer">
+        <div class="price-area">
+          <span class="price">€${p.price.toFixed(2)}</span>
+          ${p.oldPrice ? `<span class="price-old">€${p.oldPrice}</span>` : ''}
+          ${disc ? `<span class="discount">−${disc}%</span>` : ''}
+        </div>
+        <div class="card-actions">
+          ${linkHtml}
+          <button class="buy-btn" onclick="addToCart(${p.id})">Añadir</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderGrid() {
+  let filtered = products;
+  if (activeFilter !== 'all') filtered = filtered.filter(p => p.cat === activeFilter);
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    filtered = filtered.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.desc.toLowerCase().includes(q) ||
+      p.cat.toLowerCase().includes(q)
+    );
+  }
+  const grid = document.getElementById('grid');
+  document.getElementById('countBadge').textContent = filtered.length + ' entradas';
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="no-results"><h3><em>Sin resultados para esa búsqueda.</em></h3></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map((p, i) => renderCard(p, i)).join('');
+}
+
+function filterCat(btn, cat) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = cat;
+  renderGrid();
+}
+
+function searchProducts(val) { searchQuery = val; renderGrid(); }
+
+function openModal(id) {
+  editingId = id;
+  const p = products.find(x => x.id === id);
+  document.getElementById('editName').value = p.name;
+  document.getElementById('editDesc').value = p.desc;
+  document.getElementById('editPrice').value = p.price;
+  document.getElementById('editOldPrice').value = p.oldPrice || '';
+  document.getElementById('editCat').value = p.cat;
+  document.getElementById('editImg').value = p.img || '';
+  document.getElementById('editLink').value = p.link || '';
+  document.getElementById('editEmoji').value = p.emoji || '';
+  const prev = document.getElementById('imgPreview');
+  if (p.img) { prev.src = p.img; prev.classList.add('show'); } else { prev.classList.remove('show'); }
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); editingId = null; }
+function closeModalOutside(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
+
+function previewImg(url) {
+  const prev = document.getElementById('imgPreview');
+  if (url) { prev.src = url; prev.classList.add('show'); } else { prev.classList.remove('show'); }
+}
+
+function saveProduct() {
+  const idx = products.findIndex(x => x.id === editingId);
+  if (idx === -1) return;
+  const op = parseFloat(document.getElementById('editOldPrice').value);
+  products[idx] = {
+    ...products[idx],
+    name: document.getElementById('editName').value || products[idx].name,
+    desc: document.getElementById('editDesc').value || products[idx].desc,
+    price: parseFloat(document.getElementById('editPrice').value) || products[idx].price,
+    oldPrice: isNaN(op) ? null : op,
+    cat: document.getElementById('editCat').value || products[idx].cat,
+    img: document.getElementById('editImg').value,
+    link: document.getElementById('editLink').value,
+    emoji: document.getElementById('editEmoji').value || products[idx].emoji,
+  };
+  save();
+  closeModal();
+  renderGrid();
+  showToast('Producto actualizado correctamente.');
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  cart.push({ ...p, cartId: Date.now() });
+  document.getElementById('cartCount').textContent = cart.length;
+  showToast(`"${p.name}" añadido al carrito.`);
+}
+
+function openCart() { renderCartModal(); document.getElementById('cartOverlay').classList.add('open'); }
+function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); }
+function closeCartOutside(e) { if (e.target === document.getElementById('cartOverlay')) closeCart(); }
+
+function renderCartModal() {
+  const el = document.getElementById('cartItems');
+  if (!cart.length) {
+    el.innerHTML = '<p style="font-style:italic;color:var(--ink-muted);padding:2rem 0;text-align:center;font-family:var(--body)">El carrito está vacío.</p>';
+    document.getElementById('cartTotal').textContent = '€0.00';
+    return;
+  }
+  el.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-emoji">${item.emoji || '📚'}</div>
+      <div style="flex:1">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-cat">${item.cat}</div>
+      </div>
+      <div class="cart-item-price">€${item.price.toFixed(2)}</div>
+      <button class="cart-remove" onclick="removeFromCart(${item.cartId})">✕</button>
+    </div>`).join('');
+  const total = cart.reduce((s, i) => s + i.price, 0);
+  document.getElementById('cartTotal').textContent = '€' + total.toFixed(2);
+}
+
+function removeFromCart(cartId) {
+  cart = cart.filter(i => i.cartId !== cartId);
+  document.getElementById('cartCount').textContent = cart.length;
+  renderCartModal();
+}
+
+function checkout() {
+  if (!cart.length) return showToast('El carrito está vacío.');
+  const total = cart.reduce((s, i) => s + i.price, 0);
+  showToast(`Compra de €${total.toFixed(2)} procesada con éxito.`);
+  cart = [];
+  document.getElementById('cartCount').textContent = 0;
+  closeCart();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+renderGrid();
+</script>
+</body>
+</html>
